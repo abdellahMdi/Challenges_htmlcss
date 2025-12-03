@@ -1,0 +1,46 @@
+*::after, *::before{
+box-sizing: border-box;
+}
+body {
+margin: 3px;
+}
+:root{
+    --bar-width:60px;
+    --bar-height :8px;
+    --hamberger-gap : 6px;
+    --forground: #333;
+    --background: white;
+    --hamberger-margin:8px;
+    --animation-timing: 200ms ease-in-out;
+}
+.hamberger-menu{
+    display: flex;
+    flex-direction: column;
+    gap: var(--hamberger-gap);
+    width : max-content;
+    position: absolute;
+    top: var(--hamberger-margin);
+    left:var(--hamberger-margin);
+    z-index: 2;
+    cursor: pointer;
+}
+.hamberger-menu::before,
+.hamberger-menu::after,
+.hamberger-menu input{
+    content:"";
+    width:var(--bar-width);
+    height: var(--bar-height);
+    background-color: var(--forground);
+    border-radius: 9999px;
+    transition: opacity var(--animation-timing),width var(--animation-timing);
+}
+.hamberger-menu input{
+    appearance: none;
+    padding:0;
+    margin: 0;
+    pointer-events: none;
+}
+.hamberger-menu input :checked{
+    opacity: 0;
+    width: 0;
+}
